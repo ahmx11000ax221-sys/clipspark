@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipSpark — Free AI Video Maker</title>
+<style>
+:root{--bg:#0b0b14;--panel:#151525;--muted:#a7a7bd;--text:#f7f6ff;--pink:#ff63b6;--purple:#8d78ff;--line:#292940}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#292052 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,Arial,sans-serif}
+header{max-width:1120px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:850;letter-spacing:-.7px}.logo span{color:var(--pink)}nav a{color:var(--muted);text-decoration:none;margin-left:24px;font-size:14px}
+main{max-width:1000px;margin:55px auto;padding:0 22px}.tag{display:inline-block;border:1px solid #554b83;background:#211c3b;color:#d7ceff;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:.5px}
+h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-3px;margin:20px 0 16px;max-width:760px}h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),#a99aff);background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:18px;max-width:650px;margin-bottom:34px}
+.workspace{background:linear-gradient(145deg,#19192c,#11111e);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 90px #0007}
+label{display:block;font-weight:700;margin-bottom:10px}textarea,select{width:100%;background:#0d0d19;border:1px solid #34344e;border-radius:12px;color:var(--text);padding:14px;font:inherit;outline:none}textarea{min-height:120px;resize:vertical}textarea:focus,select:focus{border-color:var(--purple)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.hint{font-size:12px;color:var(--muted);margin-top:7px}
+button{border:0;border-radius:12px;padding:15px 20px;color:#160f25;font-weight:850;font-size:15px;background:linear-gradient(90deg,var(--pink),#a99aff);cursor:pointer;width:100%}button:hover{filter:brightness(1.08)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+#notice{display:none;margin-top:16px;padding:14px;border:1px solid #51457c;background:#211c3b;border-radius:12px;color:#e3ddff}
+.preview{margin-top:22px;border:1px dashed #45445f;border-radius:16px;min-height:150px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.preview strong{display:block;color:var(--text);font-size:17px;margin-bottom:5px}.spark{font-size:28px;margin-bottom:7px}
+footer{max-width:1000px;margin:30px auto 50px;padding:0 22px;color:#77778f;font-size:12px}
+@media(max-width:600px){nav{display:none}main{margin:35px auto}.workspace{padding:17px}.controls{grid-template-columns:1fr}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ Clip<span>Spark</span></div><nav><a href="#create">Create</a><a href="#how">How it works</a></nav></header>
+<main>
+<div class="tag">✦ YOUR CREATIVE STUDIO</div>
+<h1>Turn your ideas into <em>AI videos.</em></h1>
+<p class="sub">Describe a scene, choose a style, and start creating. A simple, friendly home for your next video idea.</p>
+<section class="workspace" id="create">
+<label for="prompt">What video do you want to make?</label>
+<textarea id="prompt" placeholder="A tiny astronaut exploring a glowing purple planet, cinematic lighting..."></textarea>
+<div class="controls">
+<div><label for="style">Video style</label><select id="style"><option>Cinematic</option><option>Cartoon</option><option>Anime-inspired</option><option>Dreamlike</option><option>Realistic</option></select></div>
+<div><label for="length">Video length</label><select id="length"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></div>
+</div>
+<button id="createBtn">✦ Create my video</button>
+<div class="hint">Free demo interface · No payment details needed</div>
+<div id="notice" role="status">This is the website starter demo. To generate real videos, connect a video-generation service/API to this button. The page itself is free to edit and host.</div>
+<div class="preview" id="preview"><div><div class="spark">▶</div><strong>Your video preview will appear here</strong>Enter an idea above to get started.</div></div>
+</section>
+</main>
+<footer id="how">ClipSpark is a starter website template. Actual AI video generation requires a connected generation model; provider free tiers and limits may change.</footer>
+<script>
+const promptBox=document.getElementById('prompt'),notice=document.getElementById('notice'),preview=document.getElementById('preview');
+document.getElementById('createBtn').addEventListener('click',()=>{
+  if(!promptBox.value.trim()){promptBox.focus();promptBox.placeholder='Type your video idea first…';return;}
+  notice.style.display='block';
+  preview.innerHTML='<div><div class="spark">✦</div><strong>Ready for your video generator</strong><span></span></div>';
+  preview.querySelector('span').textContent='Prompt: “'+promptBox.value.trim()+'” · '+document.getElementById('style').value+' · '+document.getElementById('length').value;
+});
+</script>
+</body>
+</html>
